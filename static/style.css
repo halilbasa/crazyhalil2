@@ -8,3 +8,13 @@ body {
     align-items: center;
     flex-direction: column;
 }
+
+.grid-container {
+  display: grid;
+  grid-template-columns: repeat(10, 40px);
+}
+.cell {
+  width: 40px;
+  height: 40px;
+  border: 1px solid #333;
+}
