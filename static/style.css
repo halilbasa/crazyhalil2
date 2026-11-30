@@ -1,5 +1,9 @@
 body {
     margin: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    
 }
 
 .naslov{
@@ -7,14 +11,20 @@ body {
     justify-content: center;
     align-items: center;
     flex-direction: column;
+    background-color: #171515;
+    color: white;
+    font-family: "JetBrains Mono", monospace;
 }
 
 .grid-container {
+  width: 400px;
+  height: 400px;
+  margin: 0 auto;
   display: grid;
-  grid-template-columns: repeat(10, 40px);
+  justify-content: center;
+  grid-template-columns: repeat(10, 1fr);
+
 }
 .cell {
-  width: 40px;
-  height: 40px;
-  border: 1px solid #333;
+  border: 1px solid #0800ff;
 }
