@@ -1,6 +1,8 @@
 const gridContainer = document.getElementById("grid-container");
 let gameStartedStatus = false;
 const board = Array.from({ length: 10 }, () => Array(10).fill(null));
+let currentX = 0;
+let currentY = 0;
 
 
 
