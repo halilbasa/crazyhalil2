@@ -19,14 +19,28 @@ startGame.onclick = () => {
                 board[i][j] = cell;
             }
         }
+        //deklaracija funkcija za evente
+        function onW(){
+            console.log("radi");
+        }
+        function onA(){
+            console.log("radi");
+        }
+        function onS(){
+            console.log("radi");
+        }
+        function onD(){
+            console.log("radi");
+        }
+
         //dodat event listener
         document.addEventListener("keydown",(event) =>{
             if(event.repeat) return;
             switch(event.code) {
-                case "KeyW": return;
-                case "KeyA": return;
-                case "KeyS": return;
-                case "KeyD": return;
+                case "KeyW": onW(); break;
+                case "KeyA": onA(); break;
+                case "KeyS": onS(); break;
+                case "KeyD": onD(); break;
             }
         });
 
