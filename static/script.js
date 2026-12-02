@@ -21,6 +21,16 @@ startGame.onclick = () => {
                 board[i][j] = cell;
             }
         }
+        //spawnamo halila
+        const halil = document.createElement("img");
+        halil.src = "/static/img/halil.png";
+        board[0][0].appendChild(halil);
+
+        //spawnamo joju
+        const jojo = document.createElement("img");
+        jojo.src = "/static/img/jojo.png";
+        board[9][9].appendChild(jojo);
+
         //deklaracija funkcija za evente
         function onW(){
             console.log("radi");
