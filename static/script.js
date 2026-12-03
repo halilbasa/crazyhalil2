@@ -36,16 +36,28 @@ startGame.onclick = () => {
 
         //deklaracija funkcija za evente
         function onW(){
-            console.log("radi");
+            if(currentX > 0){
+                currentX--;
+                board[currentX][currentY].appendChild(halil);
+            }
         }
         function onA(){
-            console.log("radi");
+            if(currentY > 0){
+                currentY--;
+                board[currentX][currentY].appendChild(halil);
+            }
         }
         function onS(){
-            console.log("radi");
+            if(currentX < 9){
+                currentX++;
+                board[currentX][currentY].appendChild(halil);
+            }
         }
         function onD(){
-            console.log("radi");
+            if(currentY < 9){
+                currentY++;
+                board[currentX][currentY].appendChild(halil);
+            }
         }
 
         //dodat event listener
