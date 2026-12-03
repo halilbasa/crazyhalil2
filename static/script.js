@@ -1,10 +1,13 @@
 const gridContainer = document.getElementById("grid-container");
 let gameStartedStatus = false;
+let pabloIsPlaced = false;
 const board = Array.from({ length: 10 }, () => Array(10).fill(null));
 let currentX = 0;
 let currentY = 0;
-
-
+let pabloX = 0;
+let pabloY = 0;
+let joeX = 9;
+let joeY = 9;
 
 const startGame = document.getElementById("start");
 //dodata funkcija za dugme koje zapocinje igru
@@ -58,3 +61,26 @@ startGame.onclick = () => {
 
     }
 }
+
+//spawnamo pablo
+setInterval(() => {
+    if(gameStartedStatus === true && pabloIsPlaced === false){
+        const pablo = document.createElement("img");
+        pablo.src = "/static/img/pablo.png";
+        //nepoznata petlja za spawnanje pabla
+        for(let i = 0; i < 10; i++){
+            for(let j = 0;j < 10; j++){
+                pabloX = Math.floor(Math.random()*10);
+                pabloY = Math.floor(Math.random()*10);
+                if(currentX === pabloX && currentY === pabloY && joeX === pabloX && joeY === pabloY){
+                    continue;
+                }else{
+                    board[pabloX][pabloY].appendChild(pablo);
+                    pabloIsPlaced = true;
+                }
+            }
+        }
+        
+
+    }
+},10000);
