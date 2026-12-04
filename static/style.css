@@ -3,17 +3,18 @@ body {
     display: flex;
     flex-direction: column;
     justify-content: center;
+    font-family: "JetBrains Mono", monospace;
     
 }
 
-.naslov{
+.title{
     display: flex;
     justify-content: center;
     align-items: center;
     flex-direction: column;
     background-color: #171515;
     color: white;
-    font-family: "JetBrains Mono", monospace;
+    
 }
 
 .grid-container {
@@ -34,4 +35,8 @@ body {
   width: 100%;
   height: 100%;
   object-fit: contain;
+}
+
+.score {
+  margin: 0 auto;
 }

@@ -11,6 +11,8 @@ let joeX = 9;
 let joeY = 9;
 
 const startGame = document.getElementById("start");
+//deklaracija scorea
+const score = document.getElementById("score");
 //deklaracija pabla
 const pablo = document.createElement("img");
 //provjera pabla
@@ -19,6 +21,7 @@ function checkPablo(){
         halilPablos++;
         pablo.remove();
         pabloIsPlaced = false;
+        score.innerText = "score " + halilPablos;
 
     }
 }
@@ -99,11 +102,12 @@ setInterval(() => {
             for(let j = 0;j < 10; j++){
                 pabloX = Math.floor(Math.random()*10);
                 pabloY = Math.floor(Math.random()*10);
-                if(currentX === pabloX && currentY === pabloY && joeX === pabloX && joeY === pabloY){
+                if((currentX === pabloX && currentY === pabloY)||(joeX === pabloX && joeY === pabloY)){
                     continue;
                 }else{
                     board[pabloX][pabloY].appendChild(pablo);
                     pabloIsPlaced = true;
+                    break;
                 }
             }
         }
