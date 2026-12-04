@@ -4,20 +4,32 @@ let pabloIsPlaced = false;
 const board = Array.from({ length: 10 }, () => Array(10).fill(null));
 let currentX = 0;
 let currentY = 0;
+let halilPablos = 0;
 let pabloX = 0;
 let pabloY = 0;
 let joeX = 9;
 let joeY = 9;
 
 const startGame = document.getElementById("start");
+//deklaracija pabla
+const pablo = document.createElement("img");
+//provjera pabla
+function checkPablo(){
+    if(currentX === pabloX && currentY === pabloY){
+        halilPablos++;
+        pablo.remove();
+        pabloIsPlaced = false;
+
+    }
+}
 //dodata funkcija za dugme koje zapocinje igru
 startGame.onclick = () => {
     if(gameStartedStatus === false){
         //inicijalizacija igre
         gameStartedStatus = true;
         //konstrukcija ploce
-        for (var i = 0; i < 10; i++){
-            for(var j = 0; j < 10; j++){
+        for (let i = 0; i < 10; i++){
+            for(let j = 0; j < 10; j++){
                 const cell = document.createElement("div");
                 cell.className = "cell";
                 gridContainer.appendChild(cell);
@@ -38,24 +50,28 @@ startGame.onclick = () => {
         function onW(){
             if(currentX > 0){
                 currentX--;
+                checkPablo();
                 board[currentX][currentY].appendChild(halil);
             }
         }
         function onA(){
             if(currentY > 0){
                 currentY--;
+                checkPablo();
                 board[currentX][currentY].appendChild(halil);
             }
         }
         function onS(){
             if(currentX < 9){
                 currentX++;
+                checkPablo();
                 board[currentX][currentY].appendChild(halil);
             }
         }
         function onD(){
             if(currentY < 9){
                 currentY++;
+                checkPablo();
                 board[currentX][currentY].appendChild(halil);
             }
         }
@@ -77,7 +93,6 @@ startGame.onclick = () => {
 //spawnamo pablo
 setInterval(() => {
     if(gameStartedStatus === true && pabloIsPlaced === false){
-        const pablo = document.createElement("img");
         pablo.src = "/static/img/pablo.png";
         //nepoznata petlja za spawnanje pabla
         for(let i = 0; i < 10; i++){
