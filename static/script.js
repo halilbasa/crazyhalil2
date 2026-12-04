@@ -9,6 +9,7 @@ let pabloX = 0;
 let pabloY = 0;
 let joeX = 9;
 let joeY = 9;
+let joeSpeed = 500;
 
 const startGame = document.getElementById("start");
 //deklaracija scorea
@@ -89,6 +90,54 @@ startGame.onclick = () => {
                 case "KeyD": onD(); break;
             }
         });
+        //funkcije za joe pokrete
+        function joeUp(){
+            if(joeX > 0){
+                joeX--;
+                board[joeX][joeY].appendChild(jojo);
+            }
+        }
+
+        function joeDown(){
+            if(joeX < 9){
+                joeX++;
+                board[joeX][joeY].appendChild(jojo);
+            }
+        }
+
+        function joeLeft(){
+            if(joeY > 0){
+                joeY--;
+                board[joeX][joeY].appendChild(jojo);
+            }
+        }
+
+        function joeRight(){
+            if(joeY < 9){
+                joeY++;
+                board[joeX][joeY].appendChild(jojo);
+            }
+        }
+        //joe pokreti
+        setInterval(() => {
+            if(gameStartedStatus === true){
+                let direction = Math.floor(Math.random()*4);
+                switch(direction) {
+                    case 0: 
+                        joeUp();
+                        break;
+                    case 1: 
+                        joeDown();
+                        break;
+                    case 2: 
+                        joeLeft();
+                        break;
+                    case 3: 
+                        joeRight();
+                        break;
+                }
+            }   
+        },joeSpeed);
 
     }
 }
