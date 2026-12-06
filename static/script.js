@@ -10,22 +10,91 @@ let pabloY = 0;
 let joeX = 9;
 let joeY = 9;
 let joeSpeed = 500;
+let joePablos = 0;
 
 const startGame = document.getElementById("start");
 //deklaracija scorea
 const score = document.getElementById("score");
 //deklaracija pabla
 const pablo = document.createElement("img");
+
+//funkcija za reset ui
+function resetUi() {
+    currentX = 0;
+    currentY = 0;
+    halilPablos = 0;
+    pabloX = 0;
+    pabloY = 0;
+    joeX = 9;
+    joeY = 9;
+    joeSpeed = 500;
+    joePablos = 0;
+}
+
+
 //provjera pabla
 function checkPablo(){
-    if(currentX === pabloX && currentY === pabloY){
-        halilPablos++;
-        pablo.remove();
-        pabloIsPlaced = false;
-        score.innerText = "score " + halilPablos;
+    if(pabloIsPlaced === false){
+        return;
+    }else {
+        if(currentX === pabloX && currentY === pabloY){
+            console.log("halil tick");
+            halilPablos++;
+            pablo.remove();
+            pabloIsPlaced = false;
+            score.innerText = "score " + halilPablos;
+            if(joePablos > 0){
+                joePablos--;
+                joeSpeed = joeSpeed + 20;
+            }
 
+        }
     }
 }
+
+//provjera pabla za joju
+function checkPabloJoe(){
+    if(pabloIsPlaced === false){ 
+        return;
+    } else {
+        if(joeX === pabloX && joeY === pabloY){
+            console.log("joe tick");
+            if(halilPablos > 0){
+                halilPablos--;
+                score.innerText = "score " + halilPablos;
+            }
+            joePablos++;
+            pablo.remove();
+            pabloIsPlaced = false;
+            if(joeSpeed > 250) {
+                joeSpeed = joeSpeed - 20;
+            }
+        
+
+        }
+    }
+}
+
+//deklaracija funkcije za provjeru halila i joje te win/lose screena
+function winscreen() {
+    console.log("win");
+}
+
+function losescreen(){
+    console.log("loss")
+}
+
+
+function halilJoeCheck(){
+    if(currentX === joeX && currentY === joeY){
+        if(halilPablos >= 40) {
+            winscreen();
+        } else {
+            losescreen();
+        }
+    }
+}
+
 //dodata funkcija za dugme koje zapocinje igru
 startGame.onclick = () => {
     if(gameStartedStatus === false){
@@ -94,6 +163,7 @@ startGame.onclick = () => {
         function joeUp(){
             if(joeX > 0){
                 joeX--;
+                checkPabloJoe();
                 board[joeX][joeY].appendChild(jojo);
             }
         }
@@ -101,6 +171,7 @@ startGame.onclick = () => {
         function joeDown(){
             if(joeX < 9){
                 joeX++;
+                checkPabloJoe();
                 board[joeX][joeY].appendChild(jojo);
             }
         }
@@ -108,6 +179,7 @@ startGame.onclick = () => {
         function joeLeft(){
             if(joeY > 0){
                 joeY--;
+                checkPabloJoe()
                 board[joeX][joeY].appendChild(jojo);
             }
         }
@@ -115,6 +187,7 @@ startGame.onclick = () => {
         function joeRight(){
             if(joeY < 9){
                 joeY++;
+                checkPabloJoe();
                 board[joeX][joeY].appendChild(jojo);
             }
         }
