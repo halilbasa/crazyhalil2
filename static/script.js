@@ -49,7 +49,7 @@ function checkPablo(){
         return;
     }else {
         if(currentX === pabloX && currentY === pabloY){
-            console.log("halil tick");
+
             halilPablos++;
             pablo.remove();
             pabloIsPlaced = false;
@@ -69,7 +69,7 @@ function checkPabloJoe(){
         return;
     } else {
         if(joeX === pabloX && joeY === pabloY){
-            console.log("joe tick");
+
             if(halilPablos > 0){
                 halilPablos--;
                 score.innerText = "score " + halilPablos;
@@ -90,6 +90,9 @@ function checkPabloJoe(){
 
 //dodata funkcija za dugme koje zapocinje igru
 startGame.onclick = () => {
+    if(startGame.textContent === "play again"){
+        gridContainer.classList.replace("endscreen","grid-container");
+    }
     abortEvent = false;
     gridContainer.innerHTML = " ";
     if(gameStartedStatus === false){
@@ -114,25 +117,53 @@ startGame.onclick = () => {
         const controller = new AbortController();
 
         function winscreen() {
-            console.log("win");
+            //destruktor ploce
+            gridContainer.innerHTML = " ";
+            resetUi();
+            controller.abort()
+            abortEvent = true;
+
+            gridContainer.classList.replace("grid-container","endscreen");
+            startGame.textContent = "play again";
+
+            const winText = document.createElement("h1");
+            gridContainer.appendChild(winText);
+            winText.textContent = "cestitamo pobjedili ste vas score je " + halilPablos;
+
+            const usersName = document.createElement("input");
+            gridContainer.appendChild(usersName);
+
+            const submitScore = document.createElement("button");
+
+            submitScore.textContent = "sacuvajte rezultat";
+            gridContainer.appendChild(submitScore);
+
+            //funkcija za submit score 
+            submitScore.onclick = () => {
+                gridContainer.innerHTML = " ";
+            }
+
+            
         }
 
         function losescreen(){
-            //destruktivna petlja
+            //destruktor ploce
             gridContainer.innerHTML = " ";
-            resetUi()
-            controller.abort()
+            resetUi();
+            controller.abort();
             abortEvent = true;
             const loseText = document.createElement("h1");
             loseText.textContent = "izvinite al ste izgubili";
             gridContainer.appendChild(loseText);
+            gridContainer.classList.replace("grid-container","endscreen");
+            startGame.textContent = "play again";
 
         }
 
 
         function halilJoeCheck(){
             if(currentX === joeX && currentY === joeY){
-                if(halilPablos >= 40) {
+                if(halilPablos >= 5) {
                     winscreen();
                 } else {
                     losescreen();
@@ -191,7 +222,7 @@ startGame.onclick = () => {
                 halilJoeCheck();
                 checkPabloJoe();
                 board[joeX][joeY].appendChild(jojo);
-            }
+            }            submitScore.type = "submit";
         }
 
         function joeDown(){
@@ -255,8 +286,10 @@ setInterval(() => {
         //nepoznata petlja za spawnanje pabla
         for(let i = 0; i < 10; i++){
             for(let j = 0;j < 10; j++){
+
                 pabloX = Math.floor(Math.random()*10);
                 pabloY = Math.floor(Math.random()*10);
+
                 if((currentX === pabloX && currentY === pabloY)||(joeX === pabloX && joeY === pabloY)){
                     continue;
                 }else{

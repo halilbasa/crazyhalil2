@@ -28,6 +28,15 @@ body {
 
 }
 
+.endscreen {
+  width: 600px;
+  height: 600px;
+  margin: 0 auto;
+  display: grid;
+  justify-content: center;
+  background-color: black;
+}
+
 
 .cell img {
   width: 100%;
