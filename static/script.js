@@ -131,11 +131,12 @@ startGame.onclick = () => {
             winText.textContent = "cestitamo pobjedili ste vas score je " + halilPablos;
 
             const usersName = document.createElement("input");
+            usersName.id = "usersname";
             gridContainer.appendChild(usersName);
 
             const submitScore = document.createElement("button");
-
             submitScore.textContent = "sacuvajte rezultat";
+            submitScore.id = "submitscore";
             gridContainer.appendChild(submitScore);
 
             //funkcija za submit score 
