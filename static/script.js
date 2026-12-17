@@ -118,8 +118,8 @@ startGame.onclick = () => {
 
         function winscreen() {
             //destruktor ploce
+            gameStartedStatus = false;
             gridContainer.innerHTML = " ";
-            resetUi();
             controller.abort()
             abortEvent = true;
 
@@ -128,6 +128,7 @@ startGame.onclick = () => {
 
             const winText = document.createElement("h1");
             gridContainer.appendChild(winText);
+            winText.id = "wintext";
             winText.textContent = "cestitamo pobjedili ste vas score je " + halilPablos;
 
             const usersName = document.createElement("input");
@@ -142,6 +143,7 @@ startGame.onclick = () => {
             //funkcija za submit score 
             submitScore.onclick = () => {
                 gridContainer.innerHTML = " ";
+                resetUi();
             }
 
             
@@ -154,7 +156,8 @@ startGame.onclick = () => {
             controller.abort();
             abortEvent = true;
             const loseText = document.createElement("h1");
-            loseText.textContent = "izvinite al ste izgubili";
+            loseText.textContent = "izgubili ste";
+            loseText.id = "loseText";
             gridContainer.appendChild(loseText);
             gridContainer.classList.replace("grid-container","endscreen");
             startGame.textContent = "play again";
@@ -223,7 +226,7 @@ startGame.onclick = () => {
                 halilJoeCheck();
                 checkPabloJoe();
                 board[joeX][joeY].appendChild(jojo);
-            }            submitScore.type = "submit";
+            }            
         }
 
         function joeDown(){
@@ -255,21 +258,94 @@ startGame.onclick = () => {
         //joe pokreti
         const joeInterval = setInterval(() => {
             if(gameStartedStatus === true){
-                let direction = Math.floor(Math.random()*4);
-                switch(direction) {
-                    case 0: 
-                        joeUp();
-                        break;
-                    case 1: 
-                        joeDown();
-                        break;
-                    case 2: 
-                        joeLeft();
-                        break;
-                    case 3: 
-                        joeRight();
-                        break;
+                function halilDirection(jojox,jojoy,halilx,halily){
+                    let halilD = 0;
+                    let temp1 = (jojox-halilx)**2;
+                    let temp2 = (jojoy-halily)**2;
+                    let temp3 = temp1 + temp2;
+                    halilD = Math.sqrt(temp3);
+
+                    return halilD;
                 }
+                function pabloDirection(jojox,jojoy,pablox,pabloy) {
+                    let pabloD = 0;
+                    let temp1 = (jojox-pablox)**2;
+                    let temp2 = (jojoy-pabloy)**2;
+                    let temp3 = temp1 + temp2;
+                    pabloD = Math.sqrt(temp3);
+                    return pabloD;
+                }
+                let pabD = 1000;
+                let halD = halilDirection(joeX,joeY,currentX,currentY);
+                if(pabloIsPlaced === true){
+                    pabD = pabloDirection(joeX,joeY,pabloX,pabloY);
+                }
+                let dumbModeCheck = 0;
+                if(halD < pabD){
+                    dumbModeCheck = Math.floor(Math.random()*4);
+                    
+                    if(dumbModeCheck === 3){
+                        let direction = Math.floor(Math.random()*4);
+
+                        switch(direction) {
+                            case 0: 
+                                joeUp();
+                                break;
+                            case 1: 
+                                joeDown();
+                                break;
+                            case 2: 
+                                joeLeft();
+                                break;
+                            case 3: 
+                                joeRight();
+                                break;
+                        }
+                    }else{
+                        if(currentX >=0 && joeX !=0 && halilDirection(joeX,joeY,currentX,currentY) > halilDirection(joeX-1,joeY,currentX,currentY)){
+                            joeUp();
+                        }else if(currentX <=9 && joeX !=9 && halilDirection(joeX,joeY,currentX,currentY) > halilDirection(joeX+1,joeY,currentX,currentY)){
+                            joeDown();
+                        }else if(currentY >=0 && joeX !=0 && halilDirection(joeX,joeY,currentX,currentY)> halilDirection(joeX,joeY-1,currentX,currentY)){
+                            joeLeft();
+                        }else if(currentY <=9 && joeY !=9 && halilDirection(joeX,joeY,currentX,currentY) > halilDirection(joeX,joeY+1,currentX,currentY)) {
+                            joeRight();
+                        }
+                    }
+                }else{
+                    dumbModeCheck = Math.floor(Math.random()*4);
+                    
+                    if(dumbModeCheck === 3){
+                        let direction = Math.floor(Math.random()*4);
+
+                        switch(direction) {
+                            case 0: 
+                                joeUp();
+                                break;
+                            case 1: 
+                                joeDown();
+                                break;
+                            case 2: 
+                                joeLeft();
+                                break;
+                            case 3: 
+                                joeRight();
+                                break;
+                        }
+                    }else{
+                        if(pabloX >=0 && joeX !=0 && pabloDirection(joeX,joeY,pabloX,pabloY) > pabloDirection(joeX-1,joeY,pabloX,pabloY)){
+                            joeUp();
+                        }else if(pabloX <=9 && joeX !=9 && pabloDirection(joeX,joeY,pabloX,pabloY) > pabloDirection(joeX+1,joeY,pabloX,pabloY)){
+                            joeDown();
+                        }else if(pabloY >=0 && joeX !=0 && pabloDirection(joeX,joeY,pabloX,pabloY)> pabloDirection(joeX,joeY-1,pabloX,pabloY)){
+                            joeLeft();
+                        }else if(pabloY <=9 && joeY !=9 && pabloDirection(joeX,joeY,pabloX,pabloY) > pabloDirection(joeX,joeY+1,pabloX,pabloY)) {
+                            joeRight();
+                        }
+                    }
+                }
+
+                
             }
             if(abortEvent === true){
                 clearInterval(joeInterval);
@@ -279,6 +355,7 @@ startGame.onclick = () => {
 
     }
 }
+
 
 //spawnamo pablo
 setInterval(() => {
@@ -304,3 +381,10 @@ setInterval(() => {
 
     }
 },10000);
+
+//leaderboard button
+const leaderboard = document.getElementById("leaderboard");
+
+leaderboard.onclick = () => {
+    window.location.href = "/leaderboard";
+};
