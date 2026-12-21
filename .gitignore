@@ -12,3 +12,5 @@ instance/
 
 .vscode/
 .idea/
+
+leaderboard.db

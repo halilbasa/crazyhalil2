@@ -34,6 +34,13 @@ function resetUi() {
     joePablos = 0;
     score.textContent = halilPablos;
 }
+//misticna funkcija za slanje informacija serveru
+async function sendScore() {
+    const response = await fetch("./api/save_score",{
+        method: "POST",
+    });
+
+}
 
 //spawnamo halila
 const halil = document.createElement("img");
@@ -80,7 +87,7 @@ function checkPabloJoe(){
             if(joeSpeed > 250) {
                 joeSpeed = joeSpeed - 20;
             }
-        
+            return true;
 
         }
     }
@@ -144,6 +151,7 @@ startGame.onclick = () => {
             submitScore.onclick = () => {
                 gridContainer.innerHTML = " ";
                 resetUi();
+
             }
 
             
