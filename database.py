@@ -19,8 +19,14 @@ class leaderboard():
         conn = sqlite3.connect('leaderboard.db')
         c = conn.cursor()
         c.execute('INSERT OR REPLACE INTO scores (username,score) VALUES (?,?) ',(username,score))
-        conn.commit()
+        conn.commit() 
         conn.close()
 
     def getScores(self):
-        pass
+        conn = sqlite3.connect('leaderboard.db')
+        c = conn.cursor()
+        c.execute("SELECT * FROM scores;")
+        scores = c.fetchall()
+        conn.commit()
+        conn.close()
+        return scores

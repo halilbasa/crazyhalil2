@@ -34,13 +34,8 @@ function resetUi() {
     joePablos = 0;
     score.textContent = halilPablos;
 }
-//misticna funkcija za slanje informacija serveru
-async function sendScore() {
-    const response = await fetch("./api/save_score",{
-        method: "POST",
-    });
 
-}
+
 
 //spawnamo halila
 const halil = document.createElement("img");
@@ -147,10 +142,35 @@ startGame.onclick = () => {
             submitScore.id = "submitscore";
             gridContainer.appendChild(submitScore);
 
+            async function sendScore(data) {
+                try{
+                    const response =  await fetch("./api/save_score", {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+                        body: JSON.stringify(data),
+                    });
+
+                    if(!response.ok){
+                        console.log("server error ", response.status);
+                    }
+                } catch (error){
+                    console.log(error);
+                }
+            
+
+            }
+
             //funkcija za submit score 
             submitScore.onclick = () => {
                 gridContainer.innerHTML = " ";
+                const Data = {
+                    name: usersName.value,
+                    score: halilPablos
+                }
                 resetUi();
+                sendScore(Data);
 
             }
 
